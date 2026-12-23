@@ -1,0 +1,8 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid":"SQSWorkerAccess","Effect":"Allow","Action":["sqs:ReceiveMessage","sqs:DeleteMessage","sqs:GetQueueAttributes","sqs:ChangeMessageVisibility","sqs:SendMessage"],"Resource":"arn:aws:sqs:REGION:ACCOUNT_ID:NotifyFlowQueue"},
+    {"Sid":"SNSDelivery","Effect":"Allow","Action":["sns:Publish"],"Resource":["arn:aws:sns:REGION:ACCOUNT_ID:NotifyFlowEmail","arn:aws:sns:REGION:ACCOUNT_ID:NotifyFlowSMS"]},
+    {"Sid":"DynamoDBLifecycle","Effect":"Allow","Action":["dynamodb:GetItem","dynamodb:PutItem","dynamodb:UpdateItem","dynamodb:Scan"],"Resource":["arn:aws:dynamodb:REGION:ACCOUNT_ID:table/NotifyFlowNotifications","arn:aws:dynamodb:REGION:ACCOUNT_ID:table/NotifyFlowDedupe"]}
+  ]
+}
